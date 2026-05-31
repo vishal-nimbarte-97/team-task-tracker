@@ -1,0 +1,362 @@
+{
+  "info": {
+    "_postman_id": "8f55ac3d-865d-465d-bdf6-9866a91947ef",
+    "name": "TEAM-TASK-TRACKER",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "36721259"
+  },
+  "item": [
+    {
+      "name": "AUTH",
+      "item": [
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"pankaj@gmail.com\",\r\n  \"password\": \"Pankaj@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:3000/api/auth/login",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "USER",
+      "item": [
+        {
+          "name": "user create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3OGEwZGUxZi0zY2NiLTRmZDktODI4OC1iMGFjNDEwNWM4ZTciLCJyb2xlIjoiQURNSU4iLCJvcmdhbml6YXRpb25faWQiOiJjNDRkMWZkMC0wNmE5LTRiZDgtYTk5NS02YzczOWI4MTgxNjciLCJpYXQiOjE3ODAxMzkwOTcsImV4cCI6MTc4MDIyNTQ5N30.V_Rd3EETLz3mrPTz9cjwwBX0-quy41WuO5jh-hsrOpc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3OGEwZGUxZi0zY2NiLTRmZDktODI4OC1iMGFjNDEwNWM4ZTciLCJyb2xlIjoiQURNSU4iLCJvcmdhbml6YXRpb25JZCI6ImM0NGQxZmQwLTA2YTktNGJkOC1hOTk1LTZjNzM5YjgxODE2NyIsImlhdCI6MTc4MDEzNzgwNywiZXhwIjoxNzgwMjI0MjA3fQ.f0ZWKaCFrM_afQ6aJ9_4_Dxc0fSK3iXCyIgdWUxq_5Q",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"full_name\": \"Pankaj Thul\",\r\n    \"email\": \"pankaj@gmail.com\",\r\n    \"password\": \"Pankaj@123\",\r\n    \"role\": \"MEMBER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:3000/api/users/create",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get user list",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3OGEwZGUxZi0zY2NiLTRmZDktODI4OC1iMGFjNDEwNWM4ZTciLCJyb2xlIjoiQURNSU4iLCJvcmdhbml6YXRpb25faWQiOiJjNDRkMWZkMC0wNmE5LTRiZDgtYTk5NS02YzczOWI4MTgxNjciLCJpYXQiOjE3ODAxNjQyMTEsImV4cCI6MTc4MDI1MDYxMX0.mecgo3K68AU76Z2aC6QP6_NrLD1B4rzcbjero4aE5xg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"root@gmail.com\",\r\n  \"password\": \"root@123\"\r\n}"
+            },
+            "url": {
+              "raw": "localhost:3000/api/users/get-user-list",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "get-user-list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get-user-by-id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3OGEwZGUxZi0zY2NiLTRmZDktODI4OC1iMGFjNDEwNWM4ZTciLCJyb2xlIjoiQURNSU4iLCJvcmdhbml6YXRpb25faWQiOiJjNDRkMWZkMC0wNmE5LTRiZDgtYTk5NS02YzczOWI4MTgxNjciLCJpYXQiOjE3ODAxNjQyMTEsImV4cCI6MTc4MDI1MDYxMX0.mecgo3K68AU76Z2aC6QP6_NrLD1B4rzcbjero4aE5xg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:3000/api/users/get-user-list?id=e2645411-554e-46a3-9deb-013357da77fa",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "users",
+                "get-user-list"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "e2645411-554e-46a3-9deb-013357da77fa"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PROJECT",
+      "item": [
+        {
+          "name": "project-create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3ZDM1ZjBjZS1mYWYyLTRhZmEtYjU4Yy05ZDNmOTczZDE2NzQiLCJyb2xlIjoiTUFOQUdFUiIsIm9yZ2FuaXphdGlvbl9pZCI6ImM0NGQxZmQwLTA2YTktNGJkOC1hOTk1LTZjNzM5YjgxODE2NyIsImlhdCI6MTc4MDE1OTc1NiwiZXhwIjoxNzgwMjQ2MTU2fQ.fQZKPkGTpVHBIdyvrus60VvkVIIfUBVgPNMCRxm-54A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3OGEwZGUxZi0zY2NiLTRmZDktODI4OC1iMGFjNDEwNWM4ZTciLCJyb2xlIjoiQURNSU4iLCJvcmdhbml6YXRpb25JZCI6ImM0NGQxZmQwLTA2YTktNGJkOC1hOTk1LTZjNzM5YjgxODE2NyIsImlhdCI6MTc4MDEzNzgwNywiZXhwIjoxNzgwMjI0MjA3fQ.f0ZWKaCFrM_afQ6aJ9_4_Dxc0fSK3iXCyIgdWUxq_5Q",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Task Tracker Backend\",\r\n    \"description\": \"Backend API for task management system\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:3000/api/projects/create",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "projects",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project-get",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3ZDM1ZjBjZS1mYWYyLTRhZmEtYjU4Yy05ZDNmOTczZDE2NzQiLCJyb2xlIjoiTUFOQUdFUiIsIm9yZ2FuaXphdGlvbl9pZCI6ImM0NGQxZmQwLTA2YTktNGJkOC1hOTk1LTZjNzM5YjgxODE2NyIsImlhdCI6MTc4MDE1OTc1NiwiZXhwIjoxNzgwMjQ2MTU2fQ.fQZKPkGTpVHBIdyvrus60VvkVIIfUBVgPNMCRxm-54A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3OGEwZGUxZi0zY2NiLTRmZDktODI4OC1iMGFjNDEwNWM4ZTciLCJyb2xlIjoiQURNSU4iLCJvcmdhbml6YXRpb25JZCI6ImM0NGQxZmQwLTA2YTktNGJkOC1hOTk1LTZjNzM5YjgxODE2NyIsImlhdCI6MTc4MDEzNzgwNywiZXhwIjoxNzgwMjI0MjA3fQ.f0ZWKaCFrM_afQ6aJ9_4_Dxc0fSK3iXCyIgdWUxq_5Q",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "localhost:3000/api/projects/get-projects",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "projects",
+                "get-projects"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TASK",
+      "item": [
+        {
+          "name": "create-task",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3ZDM1ZjBjZS1mYWYyLTRhZmEtYjU4Yy05ZDNmOTczZDE2NzQiLCJyb2xlIjoiTUFOQUdFUiIsIm9yZ2FuaXphdGlvbl9pZCI6ImM0NGQxZmQwLTA2YTktNGJkOC1hOTk1LTZjNzM5YjgxODE2NyIsImlhdCI6MTc4MDE1OTc1NiwiZXhwIjoxNzgwMjQ2MTU2fQ.fQZKPkGTpVHBIdyvrus60VvkVIIfUBVgPNMCRxm-54A",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3OGEwZGUxZi0zY2NiLTRmZDktODI4OC1iMGFjNDEwNWM4ZTciLCJyb2xlIjoiQURNSU4iLCJvcmdhbml6YXRpb25JZCI6ImM0NGQxZmQwLTA2YTktNGJkOC1hOTk1LTZjNzM5YjgxODE2NyIsImlhdCI6MTc4MDEzNzgwNywiZXhwIjoxNzgwMjI0MjA3fQ.f0ZWKaCFrM_afQ6aJ9_4_Dxc0fSK3iXCyIgdWUxq_5Q",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"project_id\": \"f301f693-488e-4503-adb0-939fdd4b6f8a\",\r\n    \"title\": \"Setup database schema\",\r\n    \"description\": \"Create all tables in PostgreSQL\",\r\n    \"priority\": \"HIGH\",\r\n    \"assignee_id\": \"7d35f0ce-faf2-4afa-b58c-9d3f973d1674\",\r\n    \"due_date\": \"2026-06-10\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:3000/api/tasks/create",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "tasks",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "member-view-task",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3OGEwZGUxZi0zY2NiLTRmZDktODI4OC1iMGFjNDEwNWM4ZTciLCJyb2xlIjoiQURNSU4iLCJvcmdhbml6YXRpb25faWQiOiJjNDRkMWZkMC0wNmE5LTRiZDgtYTk5NS02YzczOWI4MTgxNjciLCJpYXQiOjE3ODAxOTcwMzYsImV4cCI6MTc4MDI4MzQzNn0.5b19Zn66C7DferDUZYsOdcnGBEA8rkFNOwEhmWsVZ0c",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:3000/api/tasks/list",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "tasks",
+                "list"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "test-server",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:3000/health",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
